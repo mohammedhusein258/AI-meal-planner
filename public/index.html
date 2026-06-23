@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlateWise AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="planner-panel">
+          <div class="brand">
+            <span class="brand-mark">PW</span>
+            <div>
+              <p>PlateWise AI</p>
+              <span>Meal planning and grocery intelligence</span>
+            </div>
+          </div>
+
+          <form id="planner-form" class="planner-form">
+            <label>
+              <span>Weekly budget</span>
+              <input id="budget" type="number" min="25" value="130" />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>Days</span>
+                <input id="days" type="number" min="3" max="14" value="7" />
+              </label>
+              <label>
+                <span>People</span>
+                <input id="householdSize" type="number" min="1" max="8" value="2" />
+              </label>
+            </div>
+
+            <label>
+              <span>Fitness goal</span>
+              <select id="fitnessGoal">
+                <option>Build lean muscle</option>
+                <option>Weight loss</option>
+                <option>Endurance training</option>
+                <option>General wellness</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Allergies</span>
+              <input id="allergies" value="shellfish" placeholder="nuts, dairy, shellfish" />
+            </label>
+
+            <fieldset>
+              <legend>Grocery stores</legend>
+              <div id="stores" class="store-list"></div>
+            </fieldset>
+
+            <div id="prep-style" class="segmented" aria-label="Meal prep style"></div>
+
+            <button id="generate" class="primary-action">Generate plan</button>
+          </form>
+        </aside>
+
+        <section class="results-panel">
+          <header class="results-header">
+            <div>
+              <p class="eyebrow">AI recommendation engine</p>
+              <h1>Personalized meals, budget-aware cart, store-ready list.</h1>
+            </div>
+            <button id="download" class="icon-button" disabled title="Download JSON">↓</button>
+          </header>
+          <div id="error"></div>
+          <div id="results" class="empty-state">
+            <h2>Ready when your constraints are.</h2>
+            <p>Enter a budget, goal, allergies, and preferred stores to generate a practical meal plan and grocery list.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
