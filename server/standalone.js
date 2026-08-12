@@ -6,6 +6,7 @@ import { buildFallbackPlan } from './planner.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const port = Number(process.env.PORT || 5174);
+const host = process.env.HOST || '0.0.0.0';
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -51,8 +52,8 @@ createServer(async (req, res) => {
     console.error(error);
     sendJson(res, { message: 'Unexpected server error' }, 500);
   }
-}).listen(port, '127.0.0.1', () => {
-  console.log(`PlateWise AI running at http://127.0.0.1:${port}`);
+}).listen(port, host, () => {
+  console.log(`PlateWise AI running on ${host}:${port}`);
 });
 
 async function tryOpenAiPlan(input) {

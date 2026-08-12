@@ -64,6 +64,19 @@ PORT=5174
 
 Without an API key, the app still works using the built-in local recommendation engine.
 
+## Deployment
+
+This app can be deployed as a Node web service on Render.
+
+Recommended Render settings:
+
+```text
+Build Command: npm install
+Start Command: node server/standalone.js
+```
+
+After deployment, add the live Render URL to the GitHub repository website field so visitors can open the running app directly from the repo page.
+
 ## API
 
 `POST /api/meal-plan`
